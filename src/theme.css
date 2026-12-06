@@ -1,0 +1,129 @@
+/* もちもちブロック崩しの見た目：白いおもちのボタン、きなこ色の縁、桜色の選択。字は丸ゴシックと Mochiy Pop One。 */
+:root {
+  --ink: #4a2f28;
+  --paper: #fffaf2;
+  --mochi: #fffdf8;
+  --kinako: #d9a25a;
+  --sakura: #f28aa2;
+  --accent: #f28aa2;
+  --accent-ink: #ffffff;
+  --felt: #7a2f2a;
+  --shade: rgba(60, 20, 16, 0.42);
+  --font: 'Hiragino Maru Gothic ProN', 'M PLUS Rounded 1c', system-ui, sans-serif;
+  --pop: 'Mochiy Pop One', 'Hiragino Maru Gothic ProN', 'M PLUS Rounded 1c', sans-serif;
+  --onoma-size: clamp(17px, 3.1vmin, 30px);
+}
+html, body { background: var(--felt); color: var(--ink); font: 16px/1.5 var(--font); }
+#loading { background: var(--felt); color: #fff4e8; font-family: var(--pop); letter-spacing: 0.05em; }
+#focus-hint { position: absolute; left: 50%; bottom: calc(6vh + var(--safe-b, 0px)); transform: translateX(-50%); pointer-events: none;
+  padding: 0.5em 1.2em; border-radius: 999px; background: rgba(60, 24, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.25); color: #fff;
+  font-size: clamp(13px, 1.6vw, 16px); text-align: center; max-width: min(90vw, 36em); animation: focus-blink 2.4s ease-in-out infinite; }
+@keyframes focus-blink { 50% { opacity: 0.5; } }
+#paddiag { position: absolute; left: 8px; top: 8px; margin: 0; padding: 6px 8px; pointer-events: none; z-index: 60;
+  font: 11px/1.4 ui-monospace, Menlo, monospace; color: #fff; background: rgba(0, 0, 0, 0.7); white-space: pre-wrap; max-width: 92vw; }
+
+/* ボタン：白いおもち。ホバーと、ゲームパッド／キーボードで選んでいる枠（.gp-focus）は桜色 */
+button { font: inherit; font-weight: 800; color: var(--ink); background: var(--mochi); border: 0; border-radius: 999px;
+  padding: 0.62em 1.6em; min-width: 12em; cursor: pointer; letter-spacing: 0.04em;
+  box-shadow: inset 0 -5px 0 rgba(217, 162, 90, 0.28), 0 4px 0 rgba(90, 40, 30, 0.28), 0 6px 14px rgba(60, 20, 16, 0.25); transition: transform 0.08s; }
+button.gp-focus { background: var(--sakura); color: var(--accent-ink); }
+@media (hover: hover) and (pointer: fine) { button:hover { background: var(--sakura); color: var(--accent-ink); } }
+button:active { transform: translateY(3px) scaleY(0.94); box-shadow: inset 0 -3px 0 rgba(217, 162, 90, 0.28), 0 1px 0 rgba(90, 40, 30, 0.28); }
+.gp-focus { outline: 3px solid #fff; }
+input[type="range"] { width: 10em; accent-color: var(--sakura); }
+select { font: inherit; padding: 0.25em 0.5em; border-radius: 10px; border: 2px solid #ecd9c0; background: #fff; color: var(--ink); }
+
+/* タイトル */
+#title { gap: 0.3em; }
+#title::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 70%; transform: translateY(-58%);
+  background: radial-gradient(ellipse at center, rgba(70, 24, 18, 0.5), rgba(70, 24, 18, 0) 68%); pointer-events: none; }
+#title h1 { margin: 0; font-family: var(--pop); font-weight: 400; font-size: clamp(34px, 7.6vw, 78px); color: #fffdf8; text-align: center; line-height: 1.12;
+  letter-spacing: 0.03em;
+  text-shadow: 0 0 0 #f28aa2, 3px 3px 0 #f28aa2, -3px 3px 0 #f28aa2, 3px -3px 0 #f28aa2, -3px -3px 0 #f28aa2, 0 4px 0 #f28aa2, 4px 0 0 #f28aa2, -4px 0 0 #f28aa2, 0 -4px 0 #f28aa2,
+    0 9px 0 rgba(90, 30, 26, 0.55), 0 12px 24px rgba(60, 16, 12, 0.45); }
+html[lang="en"] #title h1 { font-size: clamp(30px, 6.4vw, 70px); }
+#title .tagline { margin: 0.5em 0 1.3em; color: #fff4e6; font-weight: 800; text-shadow: 0 2px 3px rgba(60, 16, 12, 0.7), 0 0 14px rgba(60, 16, 12, 0.5); }
+#title .menu { gap: 0.65em; }
+#title .best { margin: 1em 0 0; color: #ffe3a8; font-family: var(--pop); font-size: 15px; text-shadow: 0 2px 3px rgba(60, 16, 12, 0.7); min-height: 1.4em; }
+#title .copyright { font-size: 12px; color: rgba(255, 245, 235, 0.92); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); letter-spacing: 0.04em; }
+#title .copyright .build { display: block; margin-top: 2px; font-size: 10px; opacity: 0.7; letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+
+/* 重なる画面 */
+.modal { background: var(--shade); }
+.card { background: var(--paper); border-radius: 26px; padding: 1.3em 1.5em; gap: 0.6em;
+  box-shadow: inset 0 -8px 0 rgba(217, 162, 90, 0.18), 0 12px 40px rgba(50, 14, 10, 0.4); }
+.card h2 { margin: 0 0 0.3em; text-align: center; font-family: var(--pop); font-weight: 400; color: #e0708a; letter-spacing: 0.04em; }
+.card h3 { margin: 0.6em 0 0.1em; font-size: 15px; color: #b8803a; }
+.card p { margin: 0.2em 0; }
+.card button { min-width: 0; }
+.keys { margin: 0.4em 0 0.4em; }
+.howto .touch-only { display: none; font-size: 14px; }
+[data-device="touch"] .howto .touch-only { display: block; }
+[data-device="touch"] .howto .keys { display: none; }
+.howto .items { list-style: none; margin: 0.2em 0 0.4em; padding: 0; display: grid; gap: 0.35em; }
+.howto .items li { display: flex; align-items: center; gap: 0.7em; font-size: 14px; }
+.howto .items b { flex: none; min-width: 5.6em; text-align: center; padding: 0.15em 0.6em; border-radius: 999px; background: #fff; border: 3px solid var(--c, #ddd); font-family: var(--pop); font-weight: 400; font-size: 13px; }
+.howto .it-wide { --c: #ffd77e; } .howto .it-split { --c: #ff9fb6; } .howto .it-sticky { --c: #bfe39a; } .howto .it-slow { --c: #a9d4ff; }
+.howto .tips { font-size: 13px; color: #8a6a5a; }
+.over { text-align: center; }
+.over .over-stage { color: #b8803a; font-weight: 800; }
+.over .over-score { font-family: var(--pop); font-size: 30px; color: var(--ink); margin: 0.1em 0; }
+.over .over-best { color: #8a6a5a; margin-bottom: 0.6em; }
+.over .over-best.new { color: #e0708a; font-family: var(--pop); }
+
+/* ゲーム中の表示 */
+#hud { font-family: var(--pop); }
+#hud .score { position: absolute; top: calc(12px + var(--safe-t)); left: calc(16px + var(--safe-l)); display: flex; flex-direction: column; line-height: 1.05;
+  color: #fffdf8; text-shadow: 0 3px 0 rgba(90, 30, 26, 0.6), 0 0 10px rgba(60, 16, 12, 0.35); }
+#hud .score small { font-size: 12px; color: #ffe3a8; letter-spacing: 0.08em; }
+#hud .score b { font-weight: 400; font-size: clamp(24px, 4.2vmin, 34px); font-variant-numeric: tabular-nums; }
+#hud .stage { position: absolute; top: calc(14px + var(--safe-t)); left: 50%; transform: translateX(-50%); padding: 0.15em 1em; border-radius: 999px;
+  background: rgba(255, 250, 242, 0.92); color: #c86a7e; font-size: clamp(13px, 2.2vmin, 17px); box-shadow: 0 3px 0 rgba(90, 30, 26, 0.35); white-space: nowrap; }
+#hud .lives { position: absolute; top: calc(16px + var(--safe-t)); right: calc(18px + var(--safe-r)); display: flex; gap: 6px; }
+[data-device="touch"] #hud .lives { right: calc(70px + var(--safe-r)); }
+#hud .lives i { width: 26px; height: 20px; border-radius: 50% 50% 46% 46% / 62% 62% 38% 38%; background: #fffdf8;
+  box-shadow: inset 0 -4px 0 rgba(217, 162, 90, 0.3), 0 2px 0 rgba(90, 30, 26, 0.4);
+  background-image: radial-gradient(circle at 30% 62%, rgba(242, 138, 162, 0.55) 0 3px, transparent 3.5px), radial-gradient(circle at 70% 62%, rgba(242, 138, 162, 0.55) 0 3px, transparent 3.5px); }
+#hud .powers { position: absolute; top: calc(70px + var(--safe-t)); left: calc(16px + var(--safe-l)); display: flex; flex-direction: column; gap: 6px; }
+#hud .pw { display: flex; flex-direction: column; gap: 3px; padding: 4px 10px 6px; border-radius: 14px; background: rgba(255, 250, 242, 0.92); border: 3px solid var(--c);
+  box-shadow: 0 3px 0 rgba(90, 30, 26, 0.3); font-size: 13px; color: var(--ink); min-width: 7.5em; }
+#hud .pw b { font-weight: 400; }
+#hud .pw i { display: block; height: 5px; border-radius: 3px; background: rgba(90, 40, 30, 0.12); overflow: hidden; }
+#hud .pw s { display: block; height: 100%; background: var(--c); }
+#hud .pw-wide { --c: #f2c158; } #hud .pw-sticky { --c: #9fd06e; } #hud .pw-slow { --c: #7fbcf5; }
+#hud .prompt { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 0.4em; padding: 0.3em 1em; border-radius: 999px;
+  background: rgba(255, 250, 242, 0.9); color: var(--ink); font-size: clamp(13px, 2.2vmin, 16px); box-shadow: 0 3px 0 rgba(90, 30, 26, 0.3); white-space: nowrap; }
+#hud .prompt b { font-weight: 400; }
+#hud .prompt .kb { display: flex; align-items: center; gap: 0.35em; }
+[data-device="touch"] #hud .prompt .kb { display: none; }
+html:not([data-device="touch"]) #hud .prompt .tc { display: none; }
+#hud .banner { position: absolute; left: 50%; top: 44%; display: flex; flex-direction: column; align-items: center; text-align: center; white-space: nowrap; }
+#hud .banner b { font-weight: 400; font-size: clamp(34px, 8vmin, 72px); color: #fffdf8; letter-spacing: 0.04em;
+  text-shadow: 0 0 0 #f28aa2, 3px 3px 0 #f28aa2, -3px 3px 0 #f28aa2, 3px -3px 0 #f28aa2, -3px -3px 0 #f28aa2, 0 4px 0 #f28aa2, 4px 0 0 #f28aa2, -4px 0 0 #f28aa2, 0 -4px 0 #f28aa2,
+    0 9px 0 rgba(90, 30, 26, 0.5), 0 10px 26px rgba(60, 16, 12, 0.5); }
+#hud .banner small { margin-top: 0.3em; font-size: clamp(16px, 3.4vmin, 26px); color: #ffe3a8; text-shadow: 0 3px 0 rgba(90, 30, 26, 0.6), 0 0 12px rgba(60, 16, 12, 0.5); }
+#hud .hints { color: #fff4e8; font-family: var(--font); font-weight: 800; font-size: 13px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); }
+
+/* 「もちっ」などの文字の層（クリックを奪わない：#ui > * より強く書く） */
+#ui #fx { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#fx .onoma { position: absolute; left: 0; top: 0; font-family: var(--pop); color: #fffdf8; white-space: nowrap; will-change: transform, opacity;
+  text-shadow: 0 0 0 var(--c), 2px 2px 0 var(--c), -2px 2px 0 var(--c), 2px -2px 0 var(--c), -2px -2px 0 var(--c), 0 3px 0 var(--c), 3px 0 0 var(--c), -3px 0 0 var(--c), 0 -3px 0 var(--c),
+    0 5px 0 rgba(90, 30, 26, 0.35); }
+
+/* ボタンの絵 */
+.gl { background: rgba(70, 30, 26, 0.85); color: #fff; }
+.card .gl { background: #6b4038; }
+
+/* タッチ操作（一時停止だけ） */
+#touch .tbtn { background: rgba(255, 250, 242, 0.85); font-size: 13px; color: var(--ink); box-shadow: 0 3px 0 rgba(90, 30, 26, 0.35); }
+#touch .tbtn.on { background: var(--accent); color: #fff; }
+#touch .tbtn.prog { background: conic-gradient(color-mix(in srgb, var(--accent), #000 35%) calc(var(--p) * 1turn), var(--accent) 0); color: #fff; }
+#touch .tbtn.pause { font-size: 16px; }
+
+@media (max-height: 480px) {
+  #title h1 { font-size: clamp(28px, 7.5vh, 48px); }
+  #title .tagline { margin: 0.2em 0 0.5em; }
+  #title .menu { gap: 0.4em; }
+  #title .best { margin-top: 0.4em; }
+  button { padding: 0.45em 1.4em; }
+}
